@@ -6,3 +6,9 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
+
+# 노드(Node.js) 패키지 폴더
+node_modules/
+
+# 결과물(카드뉴스 이미지 등)은 올리지 않는다
+output/

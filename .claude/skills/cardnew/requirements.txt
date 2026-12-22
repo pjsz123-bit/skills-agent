@@ -1,0 +1,4 @@
+# cardnew 스킬의 이미지 저장 스크립트(scripts/save_cards.py)가 쓰는 패키지
+# 설치: python3 -m pip install -r .claude/skills/cardnew/requirements.txt
+#       python3 -m playwright install chromium
+playwright>=1.49

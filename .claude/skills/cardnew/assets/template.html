@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>카드뉴스</title>
+<!-- 한글 웹 글꼴. 못 받으면 아래 font-family 의 다음 글꼴(컴퓨터에 있는 글꼴)로 그려진다. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 색과 글꼴은 여기 한 곳에서만 정한다. 8장이 모두 이 값을 쓴다. */
+  :root {
+    --bg: #F6F3EC;        /* 본문 카드 바탕 */
+    --ink: #17202E;       /* 글자 */
+    --sub: #55606F;       /* 흐린 글자 */
+    --point: #1F5EFF;     /* 강조색 (주제에 맞게 이 값 하나만 바꾼다) */
+    --point-ink: #FFFFFF; /* 강조색 위의 글자 */
+    --line: #D9D4C7;
+    --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #888; padding: 40px 0; font-family: var(--font); }
+
+  .card {
+    width: 1080px; height: 1080px;
+    margin: 0 auto 40px;
+    padding: 96px 96px 88px;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font);
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+    word-break: keep-all;        /* 한글이 낱말 중간에서 끊기지 않게 */
+    overflow-wrap: break-word;
+  }
+
+  /* 위쪽 작은 표시 */
+  .tag {
+    font-size: 32px; font-weight: 700; color: var(--point);
+    letter-spacing: 0.02em;
+  }
+  /* 제목 (15자 이내) */
+  .title {
+    margin-top: 28px;
+    font-size: 84px; font-weight: 800; line-height: 1.22; letter-spacing: -0.02em;
+  }
+  /* 본문 (2~3줄) */
+  .body {
+    margin-top: 56px;
+    font-size: 48px; font-weight: 500; line-height: 1.5; color: var(--ink);
+  }
+  .body p + p { margin-top: 14px; }
+  .body strong { font-weight: 800; color: var(--point); }
+
+  /* 큰 숫자를 내세울 때 (쓰지 않는 장에서는 지운다) */
+  .big {
+    margin-top: 48px;
+    font-size: 150px; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
+    color: var(--point);
+  }
+  .big + .body { margin-top: 32px; }
+
+  /* 아래쪽: 출처와 쪽 번호 */
+  .foot {
+    margin-top: auto; padding-top: 28px;
+    border-top: 3px solid var(--line);
+    display: flex; justify-content: space-between; align-items: baseline; gap: 32px;
+    font-size: 30px; font-weight: 500; color: var(--sub);
+  }
+  .foot .page { font-weight: 700; flex-shrink: 0; }
+
+  /* 1장 표지: 강조색 바탕 */
+  .card.cover { background: var(--point); color: var(--point-ink); justify-content: center; }
+  .card.cover .tag { color: var(--point-ink); opacity: 0.85; }
+  .card.cover .title { font-size: 104px; margin-top: 32px; }
+  .card.cover .body { color: var(--point-ink); opacity: 0.92; margin-top: 48px; }
+  .card.cover .foot {
+    position: absolute; left: 96px; right: 96px; bottom: 88px;
+    border-top-color: rgba(255,255,255,0.35); color: var(--point-ink);
+  }
+
+  /* 8장 정리와 출처 */
+  .card.last .body { font-size: 46px; }
+  .sources {
+    margin-top: 44px; padding-top: 32px; border-top: 3px solid var(--line);
+    font-size: 30px; line-height: 1.5; color: var(--sub);
+  }
+  .sources b { display: block; margin-bottom: 8px; font-size: 30px; font-weight: 700; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- 1장: 표지 -->
+<section class="card cover">
+  <div class="tag">카드뉴스</div>
+  <h1 class="title">표지 제목은 열다섯 자 이내</h1>
+  <div class="body">
+    <p>무슨 이야기인지 알려 주는 한두 줄.</p>
+    <p>궁금해서 넘겨 보게 쓴다.</p>
+  </div>
+  <div class="foot"><span>2026.12.22</span><span class="page">1 / 8</span></div>
+</section>
+
+<!-- 2~7장: 본문. 이 상자를 6번 되풀이한다. -->
+<section class="card">
+  <div class="tag">01</div>
+  <h2 class="title">본문 제목 열다섯 자</h2>
+  <div class="body">
+    <p>본문 첫째 줄은 이 정도 길이로 쓴다.</p>
+    <p><strong>강조할 낱말</strong>은 이렇게 표시한다.</p>
+    <p>셋째 줄까지 쓸 수 있다.</p>
+  </div>
+  <div class="foot"><span>출처: 기관 이름</span><span class="page">2 / 8</span></div>
+</section>
+
+<!-- 본문에서 큰 숫자를 내세우는 모양 -->
+<section class="card">
+  <div class="tag">02</div>
+  <h2 class="title">숫자를 내세우는 장</h2>
+  <div class="big">47.2%</div>
+  <div class="body">
+    <p>숫자가 무엇을 뜻하는지 한두 줄로.</p>
+    <p>기준 시점과 대상을 빼먹지 않는다.</p>
+  </div>
+  <div class="foot"><span>출처: 기관 이름 (2026)</span><span class="page">3 / 8</span></div>
+</section>
+
+<!-- 8장: 정리와 출처 -->
+<section class="card last">
+  <div class="tag">정리</div>
+  <h2 class="title">한 문장으로 정리하면</h2>
+  <div class="body">
+    <p>핵심 메시지를 다시 한 번 적는다.</p>
+    <p>읽은 사람이 할 수 있는 일 한 줄.</p>
+  </div>
+  <div class="sources">
+    <b>출처</b>
+    기관 이름 · 매체 이름 · 기관 이름 · 매체 이름
+  </div>
+  <div class="foot"><span>2026.12.22 기준</span><span class="page">8 / 8</span></div>
+</section>
+
+</body>
+</html>
