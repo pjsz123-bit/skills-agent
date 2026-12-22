@@ -5,7 +5,8 @@
 #               결과를 cardnew/issue-번호 브랜치에 올려 PR을 만든 뒤 이슈에 댓글로 알린다.
 #
 # 켜 두어야 하는 것 (저장소 Settings)
-#   1) Secrets and variables → Actions 에 ANTHROPIC_API_KEY 등록 (사용료가 듭니다)
+#   1) Secrets and variables → Actions 에 CLAUDE_CODE_OAUTH_TOKEN 등록
+#      (Claude Code에서 /install-github-app 을 실행하면 등록됩니다)
 #   2) Actions → General → Workflow permissions 에서
 #      "Allow GitHub Actions to create and approve pull requests" 체크 (PR을 만들려면 필요)
 #
@@ -59,14 +60,14 @@ jobs:
             exit 1
           fi
 
-      - name: API 키가 있는지 확인
+      - name: 인증 토큰이 있는지 확인
         id: key
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "reason=저장소 Secrets에 ANTHROPIC_API_KEY 가 없습니다. Settings → Secrets and variables → Actions 에 등록한 뒤 주문을 다시 올려 주세요." >> "$GITHUB_OUTPUT"
-            echo "::error::ANTHROPIC_API_KEY 가 등록되어 있지 않습니다."
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "reason=저장소 Secrets에 CLAUDE_CODE_OAUTH_TOKEN 이 없습니다. Claude Code에서 /install-github-app 을 실행해 등록한 뒤 주문을 다시 올려 주세요." >> "$GITHUB_OUTPUT"
+            echo "::error::CLAUDE_CODE_OAUTH_TOKEN 이 등록되어 있지 않습니다."
             exit 1
           fi
 
@@ -90,8 +91,9 @@ jobs:
       - name: /cardnew 스킬 실행
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          # Claude GitHub 앱을 설치하지 않아도 돌도록 이 작업의 토큰(읽기 전용)을 넘긴다.
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Claude GitHub 앱의 토큰(쓰기 권한) 대신 이 작업의 읽기 전용 토큰을 쓰게 한다.
+          # 이슈 글에 속더라도 여기서는 저장소를 고칠 수 없다.
           github_token: ${{ secrets.GITHUB_TOKEN }}
           # 주문서에서 꺼내 다듬은 한 줄만 넘긴다. 이슈 본문 전체는 넘기지 않는다.
           prompt: "/cardnew ${{ steps.order.outputs.args }}"
@@ -170,7 +172,7 @@ jobs:
         run: |
           set -euo pipefail
           BRANCH="cardnew/issue-$ISSUE"
-          DEST="cardnews/issue-$ISSUE"
+          DEST="output/issue-$ISSUE"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
