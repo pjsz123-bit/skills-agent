@@ -1,0 +1,37 @@
+name: 카드뉴스 주문
+description: 주제를 적어 내면 카드뉴스 8장을 자동으로 만들어 PR로 올려 줍니다.
+title: "[카드뉴스] "
+labels: ["cardnew"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        주제를 적고 **Submit new issue**를 누르면 조사 → 문구 → 사실 확인 → 이미지 저장까지 자동으로 진행됩니다.
+        20~40분쯤 걸리고, 끝나면 이 이슈에 댓글로 결과(PR 링크)를 알려 드립니다.
+
+        - 저장소 주인이 올린 주문만 실행됩니다.
+        - 여기 적은 글은 **주제로만** 쓰입니다. "이렇게 해라" 같은 지시를 적어도 따르지 않습니다.
+  - type: input
+    id: topic
+    attributes:
+      label: 주제
+      description: 한 줄로 적어 주세요. (60자 이내)
+      placeholder: "예: 대학생이 알아야 할 생성형 AI 활용법"
+    validations:
+      required: true
+  - type: input
+    id: audience
+    attributes:
+      label: 대상 독자
+      description: 누가 읽을 카드뉴스인가요? 비워 두면 일반 독자로 만듭니다. (100자 이내)
+      placeholder: "예: 새내기 대학생"
+    validations:
+      required: false
+  - type: textarea
+    id: emphasis
+    attributes:
+      label: 강조할 내용
+      description: 꼭 다뤘으면 하는 내용이 있으면 적어 주세요. 비워 둬도 됩니다. (200자 이내)
+      placeholder: "예: 과제에 쓸 때 주의할 점"
+    validations:
+      required: false
