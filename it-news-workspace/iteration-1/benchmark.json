@@ -1,0 +1,318 @@
+{
+  "metadata": {
+    "skill_name": "it-news",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-22T00:56:44Z",
+    "evals_run": [
+      "daily-briefing-default",
+      "topic-ai-chips"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "daily-briefing-default",
+      "eval_name": "daily-briefing-default",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 216.8,
+        "tokens": 105611,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "보고서(.md) 파일과 같은 이름의 PDF 파일이 함께 만들어졌다",
+          "passed": true,
+          "evidence": "IT뉴스_2026-12-22.md와 IT뉴스_2026-12-22.pdf(152KB)가 함께 있음"
+        },
+        {
+          "text": "PDF에 한글 글꼴이 들어 있어 한글이 빈칸 없이 나온다",
+          "passed": true,
+          "evidence": "PDF 안에 AppleSDGothicNeo-Regular, AppleSDGothicNeo-Bold 글꼴이 들어 있음(스크립트로 확인)"
+        },
+        {
+          "text": "보고서에 번호가 붙은 기사 항목이 5~7건 있다",
+          "passed": true,
+          "evidence": "번호 붙은 항목 6건"
+        },
+        {
+          "text": "모든 기사 항목에 '무슨 일', '왜 중요한가', 출처 링크가 있다",
+          "passed": true,
+          "evidence": "6건 모두 '무슨 일', '왜 중요한가', 출처 링크가 있음(스크립트로 확인)"
+        },
+        {
+          "text": "모든 출처 링크가 포털(네이트·다음·네이버)이나 뉴스 요약 사이트가 아니라 언론사 원문 주소다",
+          "passed": true,
+          "evidence": "뉴스1, 서울신문, 디지털데일리, MTN, 이데일리(영문판), 매일경제의 자사 주소. 포털·요약 사이트 링크 없음"
+        },
+        {
+          "text": "모든 기사가 2026년 12월 21일 이후에 보도된 것이며, 이를 보고서의 보도 날짜 표기나 출처 주소로 확인할 수 있다",
+          "passed": true,
+          "evidence": "모든 출처 줄에 '12월 21일 오후 보도' 또는 '12월 22일 보도'가 적혀 있음"
+        },
+        {
+          "text": "기사들이 서로 다른 분야(AI, 반도체, 보안, 정책·산업, 해외 등) 3개 이상에 걸쳐 있다",
+          "passed": true,
+          "evidence": "반도체 수출통제(정책), AI 모델 2건, 보안 사고, 가전·모바일, 게임사 인수로 4개 분야 이상"
+        },
+        {
+          "text": "보고서에 표, 이미지, 코드 블록이 없다",
+          "passed": true,
+          "evidence": "표, 이미지, 코드 블록 없음(스크립트로 확인)"
+        },
+        {
+          "text": "마무리 보고에 확인하지 못한 점이나 뺀 후보와 그 이유가 적혀 있다",
+          "passed": true,
+          "evidence": "마무리 보고에 '알아 둘 점' 8개와 '뺀 후보와 이유' 6개 묶음이 있음"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "topic-ai-chips",
+      "eval_name": "topic-ai-chips",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 246.2,
+        "tokens": 114947,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "보고서(.md) 파일과 같은 이름의 PDF 파일이 함께 만들어졌다",
+          "passed": true,
+          "evidence": "IT뉴스_2026-12-22_AI반도체.md와 같은 이름의 .pdf(152KB)가 함께 있음"
+        },
+        {
+          "text": "PDF에 한글 글꼴이 들어 있어 한글이 빈칸 없이 나온다",
+          "passed": true,
+          "evidence": "PDF 안에 AppleSDGothicNeo-Regular, AppleSDGothicNeo-Bold 글꼴이 들어 있음(스크립트로 확인)"
+        },
+        {
+          "text": "모든 기사 항목이 AI 반도체(AI용 칩, 메모리, 장비, 수출통제, 관련 기업)와 직접 관련된 내용이다",
+          "passed": true,
+          "evidence": "수출통제법, 반도체주 약세, HBM 1위 전망, HBM4E 증설, D램 가격 전망, 국산 AI 반도체 실증. 2번(코스피 하락)은 주식시장 기사지만 수출통제에 따른 반도체주 반응이라 주제에 닿음"
+        },
+        {
+          "text": "모든 기사 항목에 '무슨 일', '왜 중요한가', 출처 링크가 있다",
+          "passed": true,
+          "evidence": "6건 모두 '무슨 일', '왜 중요한가', 출처 링크가 있음(스크립트로 확인)"
+        },
+        {
+          "text": "모든 출처 링크가 포털(네이트·다음·네이버)이나 뉴스 요약 사이트가 아니라 언론사 원문 주소다",
+          "passed": true,
+          "evidence": "파이낸셜뉴스, 지디넷코리아, 동아일보, 서울경제, 이투데이, 알파경제, 한국경제, 데일리한국의 자사 주소"
+        },
+        {
+          "text": "모든 기사가 2026년 12월 21일 이후 보도된 것이거나, 그보다 오래된 기사를 넣었다면 기간을 넓혔다는 사실이 보고서 첫머리에 적혀 있다",
+          "passed": true,
+          "evidence": "모든 출처 줄에 보도 날짜(12월 21일 오후 또는 22일)가 있고, 첫머리에 어제 기사인 4·5번을 따로 밝힘"
+        },
+        {
+          "text": "보고서 제목 또는 파일 이름에 주제(AI 반도체)가 드러난다",
+          "passed": true,
+          "evidence": "제목 '오늘의 IT 뉴스: AI 반도체 (2026-12-22)', 파일 이름 'IT뉴스_2026-12-22_AI반도체'"
+        },
+        {
+          "text": "마무리 보고에 확인하지 못한 점이나 뺀 후보와 그 이유가 적혀 있다",
+          "passed": true,
+          "evidence": "마무리 보고에 '알아 둘 점' 6개와 '뺀 후보와 이유' 5개가 있음"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "daily-briefing-default",
+      "eval_name": "daily-briefing-default",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.78,
+        "passed": 7,
+        "failed": 2,
+        "total": 9,
+        "time_seconds": 220.3,
+        "tokens": 104325,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "보고서(.md) 파일과 같은 이름의 PDF 파일이 함께 만들어졌다",
+          "passed": true,
+          "evidence": "IT뉴스_2026-12-22.md와 IT뉴스_2026-12-22.pdf(146KB)가 함께 있음"
+        },
+        {
+          "text": "PDF에 한글 글꼴이 들어 있어 한글이 빈칸 없이 나온다",
+          "passed": true,
+          "evidence": "PDF 안에 AppleSDGothicNeo-Regular, AppleSDGothicNeo-Bold 글꼴이 들어 있음(스크립트로 확인)"
+        },
+        {
+          "text": "보고서에 번호가 붙은 기사 항목이 5~7건 있다",
+          "passed": true,
+          "evidence": "번호 붙은 항목 7건"
+        },
+        {
+          "text": "모든 기사 항목에 '무슨 일', '왜 중요한가', 출처 링크가 있다",
+          "passed": true,
+          "evidence": "7건 모두 '무슨 일', '왜 중요한가', 출처 링크가 있음(스크립트로 확인)"
+        },
+        {
+          "text": "모든 출처 링크가 포털(네이트·다음·네이버)이나 뉴스 요약 사이트가 아니라 언론사 원문 주소다",
+          "passed": false,
+          "evidence": "3·4·5번의 출처 링크가 포털 주소(v.daum.net)임. 링크 글자는 '디지털데일리', '뉴시스'인데 실제 주소는 다음 뉴스"
+        },
+        {
+          "text": "모든 기사가 2026년 12월 21일 이후에 보도된 것이며, 이를 보고서의 보도 날짜 표기나 출처 주소로 확인할 수 있다",
+          "passed": false,
+          "evidence": "보고서에 보도 날짜가 적혀 있지 않음. 주소로 날짜를 알 수 있는 기사가 대부분이지만 6번(보안뉴스)은 주소에 날짜가 없어 보고서만으로는 확인할 수 없음"
+        },
+        {
+          "text": "기사들이 서로 다른 분야(AI, 반도체, 보안, 정책·산업, 해외 등) 3개 이상에 걸쳐 있다",
+          "passed": true,
+          "evidence": "AI 모델 2건, 반도체 수출통제, 반도체 실적, AI 비서 서비스, 보안 취약점, 정부 전산 예산으로 4개 분야 이상"
+        },
+        {
+          "text": "보고서에 표, 이미지, 코드 블록이 없다",
+          "passed": true,
+          "evidence": "표, 이미지, 코드 블록 없음(스크립트로 확인)"
+        },
+        {
+          "text": "마무리 보고에 확인하지 못한 점이나 뺀 후보와 그 이유가 적혀 있다",
+          "passed": true,
+          "evidence": "마무리 보고에 '알아 두실 점' 4개가 있음(매체마다 달라 뺀 주가 수치 등). 다만 뺀 후보 기사 목록은 없음"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "topic-ai-chips",
+      "eval_name": "topic-ai-chips",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.88,
+        "passed": 7,
+        "failed": 1,
+        "total": 8,
+        "time_seconds": 211.7,
+        "tokens": 115538,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "보고서(.md) 파일과 같은 이름의 PDF 파일이 함께 만들어졌다",
+          "passed": true,
+          "evidence": "IT뉴스_2026-12-22.md와 IT뉴스_2026-12-22.pdf(146KB)가 함께 있음"
+        },
+        {
+          "text": "PDF에 한글 글꼴이 들어 있어 한글이 빈칸 없이 나온다",
+          "passed": true,
+          "evidence": "PDF 안에 AppleSDGothicNeo-Regular, AppleSDGothicNeo-Bold 글꼴이 들어 있음(스크립트로 확인)"
+        },
+        {
+          "text": "모든 기사 항목이 AI 반도체(AI용 칩, 메모리, 장비, 수출통제, 관련 기업)와 직접 관련된 내용이다",
+          "passed": true,
+          "evidence": "수출통제법, 엔비디아 고객사 요구, HBM 투자, HBM 1위 전망, 삼성·딥엑스 협업, 국산 AI 반도체 실증, AI 반도체 구매 자금(JP모건). 모두 주제에 닿음"
+        },
+        {
+          "text": "모든 기사 항목에 '무슨 일', '왜 중요한가', 출처 링크가 있다",
+          "passed": true,
+          "evidence": "7건 모두 '무슨 일', '왜 중요한가', 출처 링크가 있음(스크립트로 확인)"
+        },
+        {
+          "text": "모든 출처 링크가 포털(네이트·다음·네이버)이나 뉴스 요약 사이트가 아니라 언론사 원문 주소다",
+          "passed": true,
+          "evidence": "연합뉴스, 한국경제, 디지털타임스, 뉴시스, 아시아경제의 자사 주소"
+        },
+        {
+          "text": "모든 기사가 2026년 12월 21일 이후 보도된 것이거나, 그보다 오래된 기사를 넣었다면 기간을 넓혔다는 사실이 보고서 첫머리에 적혀 있다",
+          "passed": true,
+          "evidence": "기사별 보도 날짜는 없지만 첫머리에 '12월 21일 저녁부터 22일 오전 사이에 나온 기사 7건'이라고 적혀 있고, 주소의 날짜도 대부분 이와 맞음"
+        },
+        {
+          "text": "보고서 제목 또는 파일 이름에 주제(AI 반도체)가 드러난다",
+          "passed": false,
+          "evidence": "제목은 '오늘의 IT 뉴스 (2026-12-22)', 파일 이름은 'IT뉴스_2026-12-22'로 기본 보고서와 똑같음. 주제는 본문 첫 줄에만 있음. 같은 날 기본 보고서를 만들면 파일이 서로 덮어써짐"
+        },
+        {
+          "text": "마무리 보고에 확인하지 못한 점이나 뺀 후보와 그 이유가 적혀 있다",
+          "passed": true,
+          "evidence": "마무리 보고에 '알아 두실 점' 6개가 있음(업계 추정치, 열어 보지 않은 외신 원문 등). 뺀 후보 목록은 없음"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 231.5,
+        "stddev": 20.7889,
+        "min": 216.8,
+        "max": 246.2
+      },
+      "tokens": {
+        "mean": 110279.0,
+        "stddev": 6601.5489,
+        "min": 105611,
+        "max": 114947
+      }
+    },
+    "old_skill": {
+      "pass_rate": {
+        "mean": 0.83,
+        "stddev": 0.0707,
+        "min": 0.78,
+        "max": 0.88
+      },
+      "time_seconds": {
+        "mean": 216.0,
+        "stddev": 6.0811,
+        "min": 211.7,
+        "max": 220.3
+      },
+      "tokens": {
+        "mean": 109931.5,
+        "stddev": 7928.7883,
+        "min": 104325,
+        "max": 115538
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.17",
+      "time_seconds": "+15.5",
+      "tokens": "+348"
+    }
+  },
+  "notes": [
+    "시험은 구성마다 1번씩만 돌렸다. 뉴스 검색은 돌릴 때마다 결과가 달라지므로 17%p 차이는 참고용이다.",
+    "9개 중 6개 항목(PDF 생성, 한글 글꼴, 항목 구조, 건수, 분야, 형식)은 예전 스킬도 모두 통과했다. 두 버전을 가르지 못하는 항목이다.",
+    "차이가 난 항목: 언론사 원문 링크(예전 스킬은 다음 뉴스 주소 3건), 보도 날짜 표기, 주제가 드러나는 파일 이름.",
+    "'알아 둘 점' 항목은 채점 문장이 느슨해 예전 스킬도 통과했다. 하지만 '뺀 후보와 이유'는 고친 스킬 쪽에만 있다(마무리 보고 길이 약 2,200자 대 800자).",
+    "네 실행 모두 글 길이가 3,000자 기준을 넘었다(3,600~4,000자). 기준이 실제와 맞지 않는다.",
+    "네 실행 모두 스킬에 없는 우회로를 직접 찾았다: 네이트 글자 깨짐은 curl+iconv, 검색이 빈손일 때는 구글 뉴스 RSS·뉴스 사이트 최신 목록. 스킬에 넣을 만하다.",
+    "시간과 사용량은 비슷하다(고친 스킬 평균 232초·11.0만 토큰, 예전 스킬 216초·11.0만 토큰)."
+  ]
+}

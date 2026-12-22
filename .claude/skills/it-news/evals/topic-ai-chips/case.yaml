@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: topic-ai-chips
+expected_outcome: |
+  AI 반도체 주제의 기사만 골라 같은 형식의 한국어 보고서와 PDF를 만든다. 오늘 기사가 적어 기간을 넓혔다면 그 사실을 보고서 첫머리에 밝힌다. 파일 이름과 제목에서 주제가 드러난다.
