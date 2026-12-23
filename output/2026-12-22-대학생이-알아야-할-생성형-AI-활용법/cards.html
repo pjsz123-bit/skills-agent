@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>대학생이 알아야 할 생성형 AI 활용법</title>
+<!-- 한글 웹 글꼴. 못 받으면 아래 font-family 의 다음 글꼴(컴퓨터에 있는 글꼴)로 그려진다. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 색과 글꼴은 여기 한 곳에서만 정한다. 8장이 모두 이 값을 쓴다. */
+  :root {
+    --bg: #F6F3EC;        /* 본문 카드 바탕 */
+    --ink: #17202E;       /* 글자 */
+    --sub: #55606F;       /* 흐린 글자 */
+    --point: #4338CA;     /* 강조색 (주제에 맞게 이 값 하나만 바꾼다) */
+    --point-ink: #FFFFFF; /* 강조색 위의 글자 */
+    --line: #D9D4C7;
+    --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #888; padding: 40px 0; font-family: var(--font); }
+
+  .card {
+    width: 1080px; height: 1080px;
+    margin: 0 auto 40px;
+    padding: 96px 96px 88px;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font);
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+    word-break: keep-all;        /* 한글이 낱말 중간에서 끊기지 않게 */
+    overflow-wrap: break-word;
+  }
+
+  /* 위쪽 작은 표시 */
+  .tag {
+    font-size: 32px; font-weight: 700; color: var(--point);
+    letter-spacing: 0.02em;
+  }
+  /* 제목 (15자 이내) */
+  .title {
+    margin-top: 28px;
+    font-size: 84px; font-weight: 800; line-height: 1.22; letter-spacing: -0.02em;
+  }
+  /* 본문 (2~3줄) */
+  .body {
+    margin-top: 56px;
+    font-size: 48px; font-weight: 500; line-height: 1.5; color: var(--ink);
+  }
+  .body p + p { margin-top: 14px; }
+  .body strong { font-weight: 800; color: var(--point); }
+
+  /* 큰 숫자를 내세울 때 (쓰지 않는 장에서는 지운다) */
+  .big {
+    margin-top: 48px;
+    font-size: 150px; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
+    color: var(--point);
+  }
+  .big + .body { margin-top: 32px; }
+
+  /* 아래쪽: 출처와 쪽 번호 */
+  .foot {
+    margin-top: auto; padding-top: 28px;
+    border-top: 3px solid var(--line);
+    display: flex; justify-content: space-between; align-items: baseline; gap: 32px;
+    font-size: 30px; font-weight: 500; color: var(--sub);
+  }
+  .foot .page { font-weight: 700; flex-shrink: 0; }
+
+  /* 1장 표지: 강조색 바탕 */
+  .card.cover { background: var(--point); color: var(--point-ink); justify-content: center; }
+  .card.cover .tag { color: var(--point-ink); opacity: 0.85; }
+  .card.cover .title { font-size: 104px; margin-top: 32px; }
+  .card.cover .body { color: var(--point-ink); opacity: 0.92; margin-top: 48px; }
+  .card.cover .foot {
+    position: absolute; left: 96px; right: 96px; bottom: 88px;
+    border-top-color: rgba(255,255,255,0.35); color: var(--point-ink);
+  }
+
+  /* 8장 정리와 출처 */
+  .card.last .body { font-size: 46px; }
+  .sources {
+    margin-top: 44px; padding-top: 32px; border-top: 3px solid var(--line);
+    font-size: 30px; line-height: 1.5; color: var(--sub);
+  }
+  .sources b { display: block; margin-bottom: 8px; font-size: 30px; font-weight: 700; color: var(--ink); }
+
+  /* 이 카드뉴스용 조정 */
+  .body { font-size: 54px; }
+  .body .note { font-size: 44px; color: var(--sub); margin-top: 22px; }
+  .card.last .body { font-size: 48px; margin-top: 44px; }
+  .sources { margin-top: 36px; padding-top: 28px; }
+</style>
+</head>
+<body>
+
+<section class="card cover">
+  <div class="tag">카드뉴스</div>
+  <h1 class="title">AI, 제대로<br>쓰고 있나요?</h1>
+  <div class="body">
+    <p>대학생이 알아야 할</p>
+    <p>생성형 AI 활용법</p>
+  </div>
+  <div class="foot"><span>2026.12.22</span><span class="page">1 / 8</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">01</div>
+  <h2 class="title">이미 일상이 된 AI</h2>
+  <div class="body">
+    <p>AI 쓰는 대학생 3만722명</p>
+    <p><strong>79.4%</strong>가 자주 쓴다고 답</p>
+    <p class="note">(KEDI, 2025년 조사)</p>
+  </div>
+  <div class="foot"><span>출처: 한국교육개발원(KEDI)</span><span class="page">2 / 8</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">02</div>
+  <h2 class="title">학교 규칙은<br>아직 정비 중</h2>
+  <div class="body">
+    <p>지침 있다고 느낀 학생 <strong>31.9%</strong></p>
+    <p>올 초 지침 적용 대학 <strong>40.0%</strong></p>
+    <p class="note">(KEDI·대교협 조사)</p>
+  </div>
+  <div class="foot"><span>출처: 한국교육개발원 · 한국대학교육협의회</span><span class="page">3 / 8</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">03</div>
+  <h2 class="title">교육부 가이드라인은</h2>
+  <div class="body">
+    <p>AI를 썼다면 <strong>사실을 밝히고</strong></p>
+    <p>내용은 <strong>직접 검증하기</strong></p>
+    <p class="note">(2026년 8월 대학 배포)</p>
+  </div>
+  <div class="foot"><span>출처: 교육부</span><span class="page">4 / 8</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">04</div>
+  <h2 class="title">AI 답,<br>다 맞지 않는다</h2>
+  <div class="body">
+    <p>뉴스 답변 3,000여 건 중</p>
+    <p><strong>45%</strong>에서 중대한 문제 발견</p>
+    <p class="note">(EBU·BBC, 2025년)</p>
+  </div>
+  <div class="foot"><span>출처: 유럽방송연합(EBU)</span><span class="page">5 / 8</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">05</div>
+  <h2 class="title">답만 받으면 생기는 일</h2>
+  <div class="body">
+    <p>AI로 연습한 고교생은</p>
+    <p>연습 점수가 <strong>48%</strong> 올랐지만</p>
+    <p>AI 없는 시험은 <strong>17%</strong> 낮았다</p>
+  </div>
+  <div class="foot"><span>출처: PNAS</span><span class="page">6 / 8</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">06</div>
+  <h2 class="title">중요한 정보는<br>넣지 마세요</h2>
+  <div class="body">
+    <p>주민등록번호, 계좌번호,</p>
+    <p>비밀번호는 <strong>입력하지 않기</strong></p>
+    <p class="note">(개인정보위, 2026년 5월)</p>
+  </div>
+  <div class="foot"><span>출처: 개인정보보호위원회</span><span class="page">7 / 8</span></div>
+</section>
+
+<section class="card last">
+  <div class="tag">정리</div>
+  <h2 class="title">밝히고, 확인하고,<br>지키기</h2>
+  <div class="body">
+    <p>AI를 썼다면 사실을 밝히고</p>
+    <p>내용은 직접 확인하고</p>
+    <p>중요한 개인정보는 넣지 않기</p>
+  </div>
+  <div class="sources">
+    <b>출처</b>
+    한국교육개발원 · 한국대학교육협의회 · 교육부 · 유럽방송연합(EBU) · PNAS · 개인정보보호위원회
+  </div>
+  <div class="foot"><span>2026.12.22 기준</span><span class="page">8 / 8</span></div>
+</section>
+
+</body>
+</html>
